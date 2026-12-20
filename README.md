@@ -1,0 +1,39 @@
+# Azure Integration Portfolio
+
+Hands-on labs in Azure Integration Services, with a focus on **platform support**: monitoring, incident response, troubleshooting and documentation.
+
+I am a Network Security TAC Engineer moving into Azure cloud operations. In each lab I build a small system, break it on purpose, find the cause, fix it and write it up.
+
+> These are personal learning labs, not production systems. Failures are simulated.
+
+## Projects
+
+| # | Project | Main topics | Status |
+| --- | --- | --- | --- |
+| 1 | [Logic Apps monitoring](01-logic-apps-monitoring/README.md) | Run history, 404 and 503 errors, retries, Azure Monitor alerts | Complete |
+| 2 | Logic Apps error handling | Connectors, conditions, scopes, resubmitting runs | Planned |
+| 3 | Service Bus operations | Queues, topics, message locks, dead-letter queue | Planned |
+| 4 | Functions and events | Azure Functions, Event Grid, Event Hubs | Planned |
+| 5 | API Management support | Policies, authentication, 401, 403, 429 and 500 errors | Planned |
+| 6 | Managed file transfer | SFTP, Blob Storage, file triggers, partial files | Planned |
+| 7 | Central monitoring | Log Analytics, KQL, Application Insights, dashboard | Planned |
+| 8 | Security and networking | Managed identity, Key Vault, RBAC, private endpoints | Planned |
+| 9 | Automation | Bicep and CI/CD with GitHub Actions | Planned |
+| 10 | End-to-end order flow | API Management, Functions, Service Bus and Logic Apps together | Planned |
+
+## What each project contains
+
+- **README:** the design, the failure tests and the results
+- **Screenshots:** evidence from the Azure portal
+- **Incident report:** what failed, the timeline, the cause and the fix
+- **Runbook:** steps to follow if the problem happens again
+
+## Skills shown so far
+
+- Building a Consumption Logic App
+- Reading run history, inputs, outputs and status codes
+- Telling permanent errors from temporary ones
+- Creating metric alerts and action groups
+- Troubleshooting a missing alert notification
+- Writing incident reports and runbooks
+- Controlling cost with budgets and pay-per-use plans
