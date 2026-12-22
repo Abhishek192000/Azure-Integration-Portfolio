@@ -1,0 +1,125 @@
+{
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$connections": {
+        "type": "Object",
+        "defaultValue": {}
+      }
+    },
+    "triggers": {
+      "Recurrence": {
+        "type": "Recurrence",
+        "recurrence": {
+          "interval": 1,
+          "frequency": "Hour"
+        }
+      }
+    },
+    "actions": {
+      "Try": {
+        "type": "Scope",
+        "runAfter": {},
+        "actions": {
+          "HTTP_1": {
+            "type": "Http",
+            "runAfter": {},
+            "inputs": {
+              "uri": "https://httpbin.org/json",
+              "method": "GET"
+            }
+          },
+          "Condition": {
+            "type": "If",
+            "runAfter": {
+              "HTTP_1": ["Succeeded"]
+            },
+            "expression": {
+              "and": [
+                {
+                  "equals": ["@outputs('HTTP_1')['statusCode']", 200]
+                }
+              ]
+            },
+            "actions": {
+              "Compose": {
+                "type": "Compose",
+                "runAfter": {},
+                "inputs": "Website is healthy"
+              },
+              "Create_blob_(V2)": {
+                "type": "ApiConnection",
+                "runAfter": {
+                  "Compose": ["Succeeded"]
+                },
+                "inputs": {
+                  "host": {
+                    "connection": {
+                      "name": "@parameters('$connections')['azureblob']['connectionId']"
+                    }
+                  },
+                  "method": "post",
+                  "path": "/v2/datasets/@{encodeURIComponent(encodeURIComponent('AccountNameFromSettings'))}/files",
+                  "queries": {
+                    "folderPath": "/lab-output",
+                    "name": "@{concat('website-', utcNow('yyyyMMdd-HHmmss'), '.json')}",
+                    "queryParametersSingleEncoded": true
+                  },
+                  "body": "@body('HTTP_1')"
+                }
+              }
+            },
+            "else": {
+              "actions": {
+                "Compose_1": {
+                  "type": "Compose",
+                  "runAfter": {},
+                  "inputs": "Unexpected status code"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Catch": {
+        "type": "Scope",
+        "runAfter": {
+          "Try": ["Failed", "TimedOut"]
+        },
+        "actions": {
+          "Get_error_details": {
+            "type": "Compose",
+            "runAfter": {},
+            "inputs": "@result('Try')"
+          },
+          "Terminate": {
+            "type": "Terminate",
+            "runAfter": {
+              "Get_error_details": ["Succeeded"]
+            },
+            "inputs": {
+              "runStatus": "Failed",
+              "runError": {
+                "code": "HTTP_FAILED",
+                "message": "Try scope failed. See Get error details."
+              }
+            }
+          }
+        }
+      }
+    },
+    "outputs": {}
+  },
+  "parameters": {
+    "$connections": {
+      "value": {
+        "azureblob": {
+          "connectionId": "/subscriptions/<subscription-id>/resourceGroups/rg-ais-lab/providers/Microsoft.Web/connections/azureblob",
+          "connectionName": "azureblob",
+          "id": "/subscriptions/<subscription-id>/providers/Microsoft.Web/locations/centralindia/managedApis/azureblob"
+        }
+      }
+    }
+  }
+}
