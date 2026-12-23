@@ -12,7 +12,7 @@ I am a Network Security TAC Engineer moving into Azure cloud operations. In each
 | --- | --- | --- | --- |
 | 1 | [Logic Apps monitoring](01-logic-apps-monitoring/README.md) | Run history, 404 and 503 errors, retries, Azure Monitor alerts | Complete |
 | 2 | [Logic Apps error handling](02-logic-apps-error-handling/README.md) | Connectors, conditions, scopes, resubmitting runs | Complete |
-| 3 | Service Bus operations | Queues, topics, message locks, dead-letter queue | Planned |
+| 3 | [Service Bus operations](03-service-bus-operations/README.md) | Queues, topics, message locks, dead-letter queue | Complete |
 | 4 | Functions and events | Azure Functions, Event Grid, Event Hubs | Planned |
 | 5 | API Management support | Policies, authentication, 401, 403, 429 and 500 errors | Planned |
 | 6 | Managed file transfer | SFTP, Blob Storage, file triggers, partial files | Planned |
@@ -43,3 +43,7 @@ I am a Network Security TAC Engineer moving into Azure cloud operations. In each
 - Routing with conditions
 - Using the Blob Storage connector and API connections
 - Troubleshooting a 403 after a storage key rotation
+- Sending, peeking and receiving Service Bus messages with PeekLock
+- Investigating and recovering dead-lettered messages
+- Monitoring queue backlog and dead-letter counts
+- Fanning out messages with topics and subscriptions
